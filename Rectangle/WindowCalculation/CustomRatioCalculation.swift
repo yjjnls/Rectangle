@@ -24,7 +24,7 @@ final class CustomRatioCalculation: WindowCalculation {
     override func calculateRect(_ params: RectCalculationParameters) -> RectResult {
         let frame = params.visibleFrameOfScreen
         let fraction = CustomRatioPreferences.fraction(forSlot: slot)
-        let leftWidth = min(max(frame.width - 1, 1), max(1, (frame.width * fraction).rounded()))
+        let leftWidth = min(frame.width - 1, max(1, (frame.width * fraction).rounded()))
         let width = side == .left ? leftWidth : max(1, frame.width - leftWidth)
         var rect = frame
         rect.size.width = width
