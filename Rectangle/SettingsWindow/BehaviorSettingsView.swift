@@ -44,14 +44,21 @@ struct BehaviorSettingsView: View {
     }()
 
     private func ratioRow(slot: Int, value: Binding<Double>) -> some View {
-        HStack(spacing: 10) {
+        let percent = Binding<Double>(
+            get: { value.wrappedValue * 100 },
+            set: { value.wrappedValue = min(max($0, 5), 95) / 100 }
+        )
+        return HStack(spacing: 10) {
             Text(String(format: String(localized: "Ratio %lld"), Int64(slot)))
                 .frame(width: 70, alignment: .leading)
-            Slider(value: value, in: 0.05...0.95, step: 0.01)
-            Text(String(format: "%.1f%%", value.wrappedValue * 100))
+            Slider(value: percent, in: 5...95, step: 0.1)
+            TextField("", value: percent, format: .number.precision(.fractionLength(0...2)))
+                .textFieldStyle(.roundedBorder)
+                .multilineTextAlignment(.trailing)
+                .frame(width: 64)
+            Text("%")
                 .font(.callout)
-                .monospacedDigit()
-                .frame(width: 52, alignment: .trailing)
+                .foregroundColor(.secondary)
         }
     }
 
