@@ -28,6 +28,18 @@ final class BehaviorSettingsViewModel {
     }
     
     var gapSize: Double
+    var customRatio1: Double {
+        didSet { CustomRatioPreferences.setFraction(customRatio1, forSlot: 1) }
+    }
+    var customRatio2: Double {
+        didSet { CustomRatioPreferences.setFraction(customRatio2, forSlot: 2) }
+    }
+    var customRatio3: Double {
+        didSet { CustomRatioPreferences.setFraction(customRatio3, forSlot: 3) }
+    }
+    var customRatio4: Double {
+        didSet { CustomRatioPreferences.setFraction(customRatio4, forSlot: 4) }
+    }
     var skipGapTopEdge: Bool {
         didSet {
             Defaults.skipGapTopEdge.enabled = skipGapTopEdge
@@ -192,6 +204,10 @@ final class BehaviorSettingsViewModel {
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
+        self.customRatio1 = Defaults.customRatio1.value
+        self.customRatio2 = Defaults.customRatio2.value
+        self.customRatio3 = Defaults.customRatio3.value
+        self.customRatio4 = Defaults.customRatio4.value
         
         self.moveCursorAcrossDisplays = Defaults.moveCursorAcrossDisplays.userEnabled
         self.centerAcrossDisplays = Defaults.centerAcrossDisplays.userEnabled
@@ -254,6 +270,10 @@ final class BehaviorSettingsViewModel {
         
         self.gapSize = Double(Defaults.gapSize.value)
         self.skipGapTopEdge = Defaults.skipGapTopEdge.enabled
+        self.customRatio1 = Defaults.customRatio1.value
+        self.customRatio2 = Defaults.customRatio2.value
+        self.customRatio3 = Defaults.customRatio3.value
+        self.customRatio4 = Defaults.customRatio4.value
         
         self.moveCursorAcrossDisplays = Defaults.moveCursorAcrossDisplays.userEnabled
         self.centerAcrossDisplays = Defaults.centerAcrossDisplays.userEnabled

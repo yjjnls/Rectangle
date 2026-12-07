@@ -322,7 +322,9 @@ class ShortcutsViewController: NSViewController {
             ShortcutCategory(actions: [.topVerticalThird, .middleVerticalThird, .bottomVerticalThird, .topVerticalTwoThirds, .bottomVerticalTwoThirds]),
             ShortcutCategory(actions: [.firstVerticalSixth, .secondVerticalSixth, .thirdVerticalSixth, .fourthVerticalSixth, .fifthVerticalSixth, .lastVerticalSixth]),
             ShortcutCategory(actions: [.topLeftEighth, .topCenterLeftEighth, .topCenterRightEighth, .topRightEighth, .bottomLeftEighth, .bottomCenterLeftEighth, .bottomCenterRightEighth, .bottomRightEighth]),
-            ShortcutCategory(actions: [.topLeftNinth, .topLeftTwelfth, .topLeftSixteenth])
+            ShortcutCategory(actions: [.topLeftNinth, .topLeftTwelfth, .topLeftSixteenth]),
+            ShortcutCategory(actions: [.customRatioLeft1, .customRatioLeft2, .customRatioLeft3, .customRatioLeft4]),
+            ShortcutCategory(actions: [.customRatioRight1, .customRatioRight2, .customRatioRight3, .customRatioRight4])
         ]
         
         let extraGroup = CategoryGroup(title: String(localized: "Extra"), categories: extraCategories, isCollapsible: true)

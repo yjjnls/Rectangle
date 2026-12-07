@@ -153,7 +153,15 @@ enum WindowAction: Int, Codable {
          thirdVerticalSixth = 143,
          fourthVerticalSixth = 144,
          fifthVerticalSixth = 145,
-         lastVerticalSixth = 146
+         lastVerticalSixth = 146,
+         customRatioLeft1 = 147,
+         customRatioLeft2 = 148,
+         customRatioLeft3 = 149,
+         customRatioLeft4 = 150,
+         customRatioRight1 = 151,
+         customRatioRight2 = 152,
+         customRatioRight3 = 153,
+         customRatioRight4 = 154
 
     // Order matters here - it's used in the menu
     static let active = [leftHalf, rightHalf, centerHalf, topHalf, bottomHalf,
@@ -191,7 +199,9 @@ enum WindowAction: Int, Codable {
                          cascadeActiveApp, tileActiveApp,
                          displayOne, displayTwo, displayThree, displayFour, displayFive,
                          displaySix, displaySeven, displayEight, displayNine,
-                         cycleStackedWindows, cycleStackedWindowsBackward
+                         cycleStackedWindows, cycleStackedWindowsBackward,
+                         customRatioLeft1, customRatioLeft2, customRatioLeft3, customRatioLeft4,
+                         customRatioRight1, customRatioRight2, customRatioRight3, customRatioRight4
     ]
 
     func post() {
@@ -218,7 +228,7 @@ enum WindowAction: Int, Codable {
     // Determines where separators should be used in the menu
     var firstInGroup: Bool {
         switch self {
-        case .leftHalf, .topLeft, .firstThird, .maximize, .almostMaximize, .nextDisplay, .moveLeft, .firstFourth, .topLeftSixth, .topLeftEighth, .topLeftNinth, .topLeftTwelfth, .topLeftSixteenth, .tileRows:
+        case .leftHalf, .topLeft, .firstThird, .maximize, .almostMaximize, .nextDisplay, .moveLeft, .firstFourth, .topLeftSixth, .topLeftEighth, .topLeftNinth, .topLeftTwelfth, .topLeftSixteenth, .tileRows, .customRatioLeft1:
             return true
         default:
             return false
@@ -382,6 +392,14 @@ enum WindowAction: Int, Codable {
         case .displaySeven: return "displaySeven"
         case .displayEight: return "displayEight"
         case .displayNine: return "displayNine"
+        case .customRatioLeft1: return "customRatioLeft1"
+        case .customRatioLeft2: return "customRatioLeft2"
+        case .customRatioLeft3: return "customRatioLeft3"
+        case .customRatioLeft4: return "customRatioLeft4"
+        case .customRatioRight1: return "customRatioRight1"
+        case .customRatioRight2: return "customRatioRight2"
+        case .customRatioRight3: return "customRatioRight3"
+        case .customRatioRight4: return "customRatioRight4"
         }
     }
 
@@ -636,6 +654,11 @@ enum WindowAction: Int, Codable {
         case .bottomRightSixteenth:
             String(localized: "Bottom Right Sixteenth")
 
+        case .customRatioLeft1, .customRatioLeft2, .customRatioLeft3, .customRatioLeft4:
+            String(format: String(localized: "Custom Ratio %lld (Left)"), Int64(customRatioSlot))
+        case .customRatioRight1, .customRatioRight2, .customRatioRight3, .customRatioRight4:
+            String(format: String(localized: "Custom Ratio %lld (Right)"), Int64(customRatioSlot))
+
         case .topLeftThird, .topRightThird, .bottomLeftThird, .bottomRightThird,
              .doubleHeightUp, .doubleHeightDown, .doubleWidthLeft, .doubleWidthRight,
              .halveHeightUp, .halveHeightDown, .halveWidthLeft, .halveWidthRight,
@@ -648,6 +671,17 @@ enum WindowAction: Int, Codable {
         }
     }
     
+    /// Slot number (1-4) for custom ratio actions, 0 for everything else.
+    var customRatioSlot: Int {
+        switch self {
+        case .customRatioLeft1, .customRatioRight1: return 1
+        case .customRatioLeft2, .customRatioRight2: return 2
+        case .customRatioLeft3, .customRatioRight3: return 3
+        case .customRatioLeft4, .customRatioRight4: return 4
+        default: return 0
+        }
+    }
+
     var settingsDisplayName: String? {
         switch self {
         case .topLeftNinth:
@@ -889,6 +923,10 @@ enum WindowAction: Int, Codable {
         case .bottomCenterLeftSixteenth: return NSImage(imageLiteralResourceName: "bottomCenterLeftSixteenthTemplate")
         case .bottomCenterRightSixteenth: return NSImage(imageLiteralResourceName: "bottomCenterRightSixteenthTemplate")
         case .bottomRightSixteenth: return NSImage(imageLiteralResourceName: "bottomRightSixteenthTemplate")
+        case .customRatioLeft1, .customRatioLeft2, .customRatioLeft3, .customRatioLeft4:
+            return NSImage(imageLiteralResourceName: "leftHalfTemplate")
+        case .customRatioRight1, .customRatioRight2, .customRatioRight3, .customRatioRight4:
+            return NSImage(imageLiteralResourceName: "rightHalfTemplate")
         case .displayOne, .displayTwo, .displayThree, .displayFour, .displayFive,
              .displaySix, .displaySeven, .displayEight, .displayNine:
             return NSImage(imageLiteralResourceName: "nextDisplayTemplate")
@@ -943,7 +981,9 @@ enum WindowAction: Int, Codable {
              .doubleHeightUp, .doubleHeightDown, .doubleWidthLeft, .doubleWidthRight,
              .halveHeightUp, .halveHeightDown, .halveWidthLeft, .halveWidthRight,
             .leftTodo, .rightTodo,
-            .topVerticalThird, .middleVerticalThird, .bottomVerticalThird, .topVerticalTwoThirds, .bottomVerticalTwoThirds:
+            .topVerticalThird, .middleVerticalThird, .bottomVerticalThird, .topVerticalTwoThirds, .bottomVerticalTwoThirds,
+            .customRatioLeft1, .customRatioLeft2, .customRatioLeft3, .customRatioLeft4,
+            .customRatioRight1, .customRatioRight2, .customRatioRight3, .customRatioRight4:
             return .both
         case .moveUp, .moveDown:
             return Defaults.resizeOnDirectionalMove.enabled ? .vertical : .none;
@@ -1002,6 +1042,8 @@ enum WindowAction: Int, Codable {
         case .topLeftNinth, .topCenterNinth, .topRightNinth, .middleLeftNinth, .middleCenterNinth, .middleRightNinth, .bottomLeftNinth, .bottomCenterNinth, .bottomRightNinth: return .ninths
         case .topLeftTwelfth, .topCenterLeftTwelfth, .topCenterRightTwelfth, .topRightTwelfth, .middleLeftTwelfth, .middleCenterLeftTwelfth, .middleCenterRightTwelfth, .middleRightTwelfth, .bottomLeftTwelfth, .bottomCenterLeftTwelfth, .bottomCenterRightTwelfth, .bottomRightTwelfth: return .twelfths
         case .topLeftSixteenth, .topCenterLeftSixteenth, .topCenterRightSixteenth, .topRightSixteenth, .upperMiddleLeftSixteenth, .upperMiddleCenterLeftSixteenth, .upperMiddleCenterRightSixteenth, .upperMiddleRightSixteenth, .lowerMiddleLeftSixteenth, .lowerMiddleCenterLeftSixteenth, .lowerMiddleCenterRightSixteenth, .lowerMiddleRightSixteenth, .bottomLeftSixteenth, .bottomCenterLeftSixteenth, .bottomCenterRightSixteenth, .bottomRightSixteenth: return .sixteenths
+        case .customRatioLeft1, .customRatioLeft2, .customRatioLeft3, .customRatioLeft4,
+             .customRatioRight1, .customRatioRight2, .customRatioRight3, .customRatioRight4: return .custom
         case .tileRows, .tileColumns: return .tiling
         case .moveUp, .moveDown, .moveLeft, .moveRight: return .move
         case .almostMaximize, .maximizeHeight, .larger, .smaller, .largerWidth, .smallerWidth, .largerHeight, .smallerHeight: return .size

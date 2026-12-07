@@ -4,7 +4,7 @@ import Foundation
 
 enum WindowActionCategory {
 
-    case halves, corners, thirds, max, size, display, move, other, sixths, fourths, eighths, ninths, twelfths, sixteenths, tiling
+    case halves, corners, thirds, max, size, display, move, other, sixths, fourths, eighths, ninths, twelfths, sixteenths, tiling, custom
 
     var menuOrder: Int {
         switch self {
@@ -18,6 +18,7 @@ enum WindowActionCategory {
         case .twelfths: return 7
         case .sixteenths: return 8
         case .tiling: return 9
+        case .custom: return 10
         default: return 99
         }
     }
@@ -54,6 +55,8 @@ enum WindowActionCategory {
             return NSLocalizedString("Sixteenths", tableName: "Main", value: "Sixteenths", comment: "")
         case .tiling:
             return NSLocalizedString("Tiling", tableName: "Main", value: "Tiling", comment: "")
+        case .custom:
+            return String(localized: "Custom ratios")
         }
     }
 }

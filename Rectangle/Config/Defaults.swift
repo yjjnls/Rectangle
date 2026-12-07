@@ -97,6 +97,11 @@ class Defaults {
     static let notifiedOfProblemApps = BoolDefault(key: "notifiedOfProblemApps")
     static let specifiedHeight = FloatDefault(key: "specifiedHeight", defaultValue: 1050)
     static let specifiedWidth = FloatDefault(key: "specifiedWidth", defaultValue: 1680)
+
+    static let customRatio1 = DoubleDefault(key: "customRatio1", defaultValue: 0.5)
+    static let customRatio2 = DoubleDefault(key: "customRatio2", defaultValue: 0.5)
+    static let customRatio3 = DoubleDefault(key: "customRatio3", defaultValue: 0.5)
+    static let customRatio4 = DoubleDefault(key: "customRatio4", defaultValue: 0.5)
     static let horizontalSplitRatio = FloatDefault(key: "horizontalSplitRatio", defaultValue: 50)
     static let verticalSplitRatio = FloatDefault(key: "verticalSplitRatio", defaultValue: 50)
     static let moveCursorAcrossDisplays = OptionalBoolDefault(key: "moveCursorAcrossDisplays")
@@ -212,6 +217,10 @@ class Defaults {
         notifiedOfProblemApps,
         specifiedHeight,
         specifiedWidth,
+        customRatio1,
+        customRatio2,
+        customRatio3,
+        customRatio4,
         horizontalSplitRatio,
         verticalSplitRatio,
         moveCursorAcrossDisplays,

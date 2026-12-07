@@ -311,6 +311,15 @@ class WindowCalculationFactory {
     static let fifthVerticalSixthCalculation = VerticalSixthCalculation(ordinal: 4)
     static let lastVerticalSixthCalculation = VerticalSixthCalculation(ordinal: 5)
 
+    static let customRatioLeft1Calculation = CustomRatioCalculation(slot: 1, side: .left)
+    static let customRatioLeft2Calculation = CustomRatioCalculation(slot: 2, side: .left)
+    static let customRatioLeft3Calculation = CustomRatioCalculation(slot: 3, side: .left)
+    static let customRatioLeft4Calculation = CustomRatioCalculation(slot: 4, side: .left)
+    static let customRatioRight1Calculation = CustomRatioCalculation(slot: 1, side: .right)
+    static let customRatioRight2Calculation = CustomRatioCalculation(slot: 2, side: .right)
+    static let customRatioRight3Calculation = CustomRatioCalculation(slot: 3, side: .right)
+    static let customRatioRight4Calculation = CustomRatioCalculation(slot: 4, side: .right)
+
     static let calculationsByAction: [WindowAction: WindowCalculation] = [
      .leftHalf: leftHalfCalculation,
      .rightHalf: rightHalfCalculation,
@@ -444,7 +453,15 @@ class WindowCalculationFactory {
      .displaySix: specificDisplayCalculation,
      .displaySeven: specificDisplayCalculation,
      .displayEight: specificDisplayCalculation,
-     .displayNine: specificDisplayCalculation
+     .displayNine: specificDisplayCalculation,
+     .customRatioLeft1: customRatioLeft1Calculation,
+     .customRatioLeft2: customRatioLeft2Calculation,
+     .customRatioLeft3: customRatioLeft3Calculation,
+     .customRatioLeft4: customRatioLeft4Calculation,
+     .customRatioRight1: customRatioRight1Calculation,
+     .customRatioRight2: customRatioRight2Calculation,
+     .customRatioRight3: customRatioRight3Calculation,
+     .customRatioRight4: customRatioRight4Calculation
         //     .restore: nil
     ]
 }

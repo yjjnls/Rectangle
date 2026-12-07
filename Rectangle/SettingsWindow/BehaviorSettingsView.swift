@@ -43,6 +43,18 @@ struct BehaviorSettingsView: View {
         return formatter
     }()
 
+    private func ratioRow(slot: Int, value: Binding<Double>) -> some View {
+        HStack(spacing: 10) {
+            Text(String(format: String(localized: "Ratio %lld"), Int64(slot)))
+                .frame(width: 70, alignment: .leading)
+            Slider(value: value, in: 0.05...0.95, step: 0.01)
+            Text(String(format: "%.1f%%", value.wrappedValue * 100))
+                .font(.callout)
+                .monospacedDigit()
+                .frame(width: 52, alignment: .trailing)
+        }
+    }
+
     var body: some View {
         Form {
             // MARK: - Cycle Sizes & Window Behaviors
@@ -389,6 +401,19 @@ struct BehaviorSettingsView: View {
                 }
             }
             
+            // MARK: - Custom Ratios
+            Section {
+                ratioRow(slot: 1, value: $viewModel.customRatio1)
+                ratioRow(slot: 2, value: $viewModel.customRatio2)
+                ratioRow(slot: 3, value: $viewModel.customRatio3)
+                ratioRow(slot: 4, value: $viewModel.customRatio4)
+                Text("Left shortcuts use the ratio, right shortcuts use the remainder")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            } header: {
+                Text("Custom ratios")
+            }
+
             // MARK: - Extras
             Section {
                 CustomDisclosureGroup {
